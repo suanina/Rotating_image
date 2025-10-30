@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Info</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: #000;
+        color: white;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        text-align: center;
+      }
+
+      img {
+        max-width: 90%;
+        max-height: 60vh;
+        border-radius: 10px;
+        box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+        margin-bottom: 20px;
+      }
+
+      p {
+        max-width: 600px;
+        font-size: 1rem;
+        color: #ccc;
+        margin-bottom: 30px;
+      }
+
+      button {
+        background: #fff;
+        color: #000;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: #ff9800;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="title"></h1>
+    <img id="image" src="" alt="" />
+    <p id="desc"></p>
+    <button onclick="goBack()">⬅️ Back to Gallery</button>
+
+    <script>
+      const data = JSON.parse(localStorage.getItem("selectedImage"));
+      if (data) {
+        document.getElementById("image").src = data.src;
+        document.getElementById("image").alt = data.alt;
+        document.getElementById("title").textContent = data.alt;
+        document.getElementById("desc").textContent = data.desc;
+      } else {
+        document.getElementById("desc").textContent = "No image selected.";
+      }
+
+      function goBack() {
+        window.location.href = "index.html";
+      }
+    </script>
+  </body>
+</html>
